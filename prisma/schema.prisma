@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model StoredFile {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  folder    String   @default("uploads")
+  createdAt DateTime @default(now())
+}
+
+model WebsiteSettings {
+  id              String   @id @default("default")
+  siteName        String   @default("Education Hub Chhattisgarh")
+  tagline         String   @default("Your Gateway to Academic Success")
+  logoUrl         String?
+  heroImageUrl    String?
+  buildingImages  String[] @default([])
+  phone           String   @default("9098888246")
+  whatsapp        String   @default("9098888246")
+  instagram       String   @default("education_hub_korba_bsp_janjgi")
+  email           String?
+  footerText      String?
+  aboutPreview    String?
+  heroTitle       String?
+  heroSubtitle    String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Branch {
+  id          String   @id @default(cuid())
+  name        String
+  address     String
+  city        String
+  state       String   @default("Chhattisgarh")
+  phone       String?
+  mapEmbedUrl String?
+  mapLink     String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  applications Application[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  category    String
+  duration    String?
+  imageUrl    String?
+  features    String[] @default([])
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  applications Application[]
+}
+
+model Application {
+  id           String   @id @default(cuid())
+  studentName  String
+  parentName   String
+  mobile       String
+  whatsapp     String?
+  email        String?
+  address      String?
+  classLevel   String?
+  message      String?
+  status       String   @default("New")
+  branchId     String?
+  branch       Branch?  @relation(fields: [branchId], references: [id])
+  courseId     String?
+  course       Course?  @relation(fields: [courseId], references: [id])
+  branchName   String?
+  courseName   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  phone     String
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id          String   @id @default(cuid())
+  title       String?
+  type        String
+  url         String
+  publicId    String?
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AiContent {
+  id        String   @id @default(cuid())
+  prompt    String
+  content   String
+  imageUrl  String?
+  type      String?
+  createdAt DateTime @default(now())
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  content   String
+  rating    Int      @default(5)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+}

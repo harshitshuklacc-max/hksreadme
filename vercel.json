@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "framework": "nextjs",
+  "installCommand": "npm install"
+}

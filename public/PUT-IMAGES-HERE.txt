@@ -1,0 +1,7 @@
+SAVE YOUR IMAGES HERE:
+
+1. Logo (Education Hub crest)  ->  logo.png
+2. Building photo              ->  building-1.jpg
+
+Then run: upload-cloudinary.bat
+Or Admin -> Settings -> Upload All Default Assets

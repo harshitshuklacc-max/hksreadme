@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="95" fill="#0ea5e9"/>
+  <circle cx="100" cy="100" r="80" fill="#fff"/>
+  <text x="100" y="85" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="#0284c7">EH</text>
+  <text x="100" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#0369a1">CHHATTISGARH</text>
+  <path d="M60 130 L100 115 L140 130 L140 145 L60 145 Z" fill="#0ea5e9"/>
+</svg>

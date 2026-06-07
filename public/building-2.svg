@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#e0f2fe"/>
+  <rect x="150" y="200" width="900" height="500" fill="#fff" stroke="#0ea5e9" stroke-width="4"/>
+  <rect x="200" y="280" width="200" height="150" fill="#7dd3fc"/>
+  <rect x="500" y="280" width="200" height="150" fill="#7dd3fc"/>
+  <rect x="800" y="280" width="200" height="150" fill="#7dd3fc"/>
+  <rect x="450" y="500" width="300" height="200" fill="#0284c7"/>
+  <text x="600" y="100" text-anchor="middle" font-family="Arial" font-size="32" fill="#0369a1">Education Hub Campus</text>
+</svg>

@@ -1,0 +1,10 @@
+FAST — Upload your logo & building photo (30 seconds):
+
+1. npm run dev
+2. Open http://localhost:3000/admin/login
+   User: eduhubcg40  Pass: EdUHubcg5138
+3. Go to Settings
+4. Click "Upload Logo" → select your Education Hub logo image
+5. Click "Upload Building Photo" → select your building photo
+
+Done! Images go to Cloudinary and appear on the whole website instantly.
